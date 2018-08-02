@@ -2,5 +2,5 @@ Welcome to the protocol2 wiki!
 
 - [Struct Serialization](serialization.md)
 - [The Simulation of Rate and Margin Calculation in Protocol 2.0](rate_and_margin_calculation.md)
-- [fee_design](fee_design.md)
+- [Fee Design for Loopring protocol V2](fee_design.md)
 - [Daniel's Thought on Fee Model](daniel_thoughts_on_fee_model.md)
