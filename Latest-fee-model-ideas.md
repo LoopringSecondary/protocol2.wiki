@@ -20,7 +20,7 @@ The token used to buy LRC is (from top to bottom):
 
 If none of the above can produce the needed amount of LRC, the ring cannot be settled.
 
-Miners and wallets should both configure the percentage part of the fees they want. The total fee percentage needs to stay below 100%, otherwise the miner will not want to mine the orders.
+Wallets should configure the percentage part of the fees (p) he wants, not the miner. By mining a fee, the miner implicitly accepts (1-p) as his fee, even (1-p) might be 0.
 
 ## Ideas for allowing fee payments in non-LRC tokens
 
