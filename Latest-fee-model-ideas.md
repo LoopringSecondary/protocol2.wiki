@@ -10,7 +10,9 @@ We are limited by the tokens Kyber supports for this.
 
 ## Default fee model using LRC exclusively for fee payments
 
-All fees need to be payed in LRC and holding LRC will give a 50% discount on trading fees. This is achieved as follows. Let's say the order specifies it wants to pay 100 LRC. First we check if the order can pay the complete 100 LRC. If he has all 100 LRC necessary for the payment, the miner/wallet is payed 100 LRC. If the order cannot pay the complete 100 LRC we will market buy double the LRC amount needed using Kyber (so in this case 200 LRC will be bought). 50% of the bought LRC is burned and 50% is send to the miner/wallet.
+All fees need to be payed in LRC and holding LRC will give a 50% discount on trading fees. This is achieved as follows.
+
+If the order specifies it wants to pay X LRC we first check if the order can pay the complete X LRC. If he has all X LRC necessary for the payment, the miner/wallet is payed X LRC. If the order cannot pay the complete X LRC we will market buy 2X LRC using Kyber. X LRC is burned and X LRC is sent to the miner/wallet.
 The token used to buy LRC is (from top to bottom):
 1. WETH
 2. tokenS (if the WETH balance is not sufficient)
@@ -18,7 +20,7 @@ The token used to buy LRC is (from top to bottom):
 
 If none of the above can produce the needed amount of LRC, the ring cannot be settled.
 
-Miners and wallets should both configure the percentage part of the fees they want. The total fee percentage will of course need to stay below 100%, otherwise the miner will not want to mine the orders.
+Miners and wallets should both configure the percentage part of the fees they want. The total fee percentage needs to stay below 100%, otherwise the miner will not want to mine the orders.
 
 ## Ideas for allowing fee payments in non-LRC tokens
 
