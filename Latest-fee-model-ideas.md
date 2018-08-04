@@ -26,6 +26,15 @@ Miners and wallets should both configure the percentage part of the fees they wa
 
 We want the fee model to be as flexible as possible to allow as many use cases as possible. For this we would need fee payments in tokens other than LRC.
 
+### Making payments in non-LRC tokens more expensive than auto-buying LRC
+
+The fee cost would be as follows for a specified fee cost of X LRC:
+1. User holds X LRC, pays X LRC => cost: X LRC
+2. User auto-buys LRC, pays X LRC and burns X LRC => cost: 2X LRC
+3. User pays in non-LRC token, burns for example 2X LRC worth of tokenS => cost: 3X LRC
+
+The method used should always be the highest method possible on the list.
+
 ### An additional mode allowing payments in non-LRC tokens for all fee recipients
 
 We can allow non-LRC fee payments by allowing the fee recipient to burn 50% of the fees he gets in non-LRC in tokens in LRC. In this case, the order itself does not need to buy double the LRC and burn half.
