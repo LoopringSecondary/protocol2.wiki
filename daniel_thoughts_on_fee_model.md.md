@@ -1,6 +1,15 @@
 
 # Daniel's Thoughts on Fee Modelling
 
+### More New Ideas:
+
+- If the order specifies 100 LRC as the fee, and has no less than 100 LRC, then the protocol will pay 100 LRC to miner/wallet;
+- if the order has less than 100LRC but has enough WETH to purchase 200 LRC, then purchase 200 LRC for the user, 100LRX send to miner/wallet, and 100LRC burn.
+- if the order doesn't have enough WETH to buy LRC, then use tokenS to buy 200 LRC, 100 send to miner/wallet and 100 burned.
+
+In all cases, miner always receives 100LRC.
+
+ 
 ### NEW IDEAS
 
 #### All Margin goes to Miner
