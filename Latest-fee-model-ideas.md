@@ -15,8 +15,9 @@ All fees need to be payed in LRC and holding LRC will give a 50% discount on tra
 If the order specifies it wants to pay X LRC we first check if the order can pay the complete X LRC. If he has all X LRC necessary for the payment, the miner/wallet is payed X LRC. If the order cannot pay the complete X LRC we will market buy 2X LRC using Kyber. X LRC is burned and X LRC is sent to the miner/wallet.
 The token used to buy LRC is (from top to bottom):
 1. WETH
-2. tokenS (if the WETH balance is not sufficient)
-3. tokenB (if tokenS is not supported by Kyber)
+2. tokenB (if WETH is not supported by Kyber)
+
+We do not consider using tokenS to purchase LRC as tokenS might all be sold to the next order in the ring. We do not want to re-calculate fill amounts because of fee exchange.
 
 If none of the above can produce the needed amount of LRC, the ring cannot be settled.
 
