@@ -51,7 +51,7 @@ We could still force miners to be payed in LRC, but allow more flexibility with 
 
 Miners don't need to specify their fee-split percentage in this case. By mining the ring they accept a fee payment of (1-P) of the total LRC fee.
 
-Currently, in many cases the miners are also the wallets. So this mode could be used for all fee payments making LRC less important.
+Currently, in many cases the miners are also the wallets. So this mode could be used for all fee payments making LRC less important (because just part of the LRC fee is not needed to be profitable).
 
 ### Flexible fee payments with P2P trades
 
