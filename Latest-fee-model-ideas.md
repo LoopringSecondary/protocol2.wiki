@@ -44,7 +44,7 @@ The miner could decide which mode he wants to use.
 
 ### Allow wallets to be payed in non-LRC tokens
 
-We could still force miners to be payed in LRC, but allow more flexibility with fee payments to wallet. Wallets could be payed in a combination of the following:
+We could still force miners to be payed in LRC, but allow more flexibility with fee payments to wallet. Wallets could be paid in a combination of the following:
 
 1) a percentage of tokenS (pre-trading)
 2) a percentage of tokenB (post-trading)
@@ -52,7 +52,10 @@ We could still force miners to be payed in LRC, but allow more flexibility with 
 
 Miners don't need to specify their fee-split percentage in this case. By mining the ring they accept a fee payment of (1-P) of the total LRC fee.
 
+> I think in all cases, miners do not specify the fee-split percentage.
+
 Currently, in many cases the miners are also the wallets. So this mode could be used for all fee payments making LRC less important (because just part of the LRC fee is not needed to be profitable).
+> We need to verify the miner signing address is the same as one of the order owner; otherwise wallets can only get LRC split, no tokenS or tokenB fee are available.
 
 ### Flexible fee payments with P2P trades
 
