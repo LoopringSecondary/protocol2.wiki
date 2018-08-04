@@ -10,10 +10,7 @@ For different currency, we can define a different CTR and ITR, Here I propose th
 
 Token  | CTR | ITR
 ------------------------- | --- | -------------
-LRC                       | 0%  | 2.5%
+LRC                       | 1%  | 1%
 WETH                      | 20% | 10%
 tokenS (any other ERC20)  | 50% | 20%
 
-Tax is used to buy LRC from the market to burn, if the tax is paid in LRC, they are burned directly.
-
-![TaxTable](images/tax-table.jpg)
