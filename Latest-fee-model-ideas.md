@@ -34,6 +34,8 @@ The fee cost would be as follows for a specified fee cost of X LRC:
 2. User auto-buys LRC, pays X LRC and burns X LRC => cost: 2X LRC
 3. User pays in non-LRC token, burns for example 2X LRC worth of tokenS => cost: 3X LRC
 
+> I think we should only support #1 and #2.
+
 The method used should always be the highest method possible on the list.
 
 ### An additional mode allowing payments in non-LRC tokens for all fee recipients
@@ -41,6 +43,7 @@ The method used should always be the highest method possible on the list.
 We can allow non-LRC fee payments by allowing the fee recipient to burn 50% of the fees he gets in non-LRC in tokens in LRC. In this case, the order itself does not need to buy double the LRC and burn half.
 
 The miner could decide which mode he wants to use.
+
 
 ### Allow wallets to be payed in non-LRC tokens
 
