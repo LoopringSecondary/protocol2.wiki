@@ -15,3 +15,5 @@ WETH                      | 20% | 10%
 tokenS (any other ERC20)  | 50% | 20%
 
 Tax are used to buy LRC from the market to burn, if tax are LRC, they are burned directly.
+
+![TaxTable](images/tax-table.jpg)
