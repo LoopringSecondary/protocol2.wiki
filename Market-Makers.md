@@ -82,10 +82,10 @@ Also note: with zero fees, it means the ‘taker’, the other side of the ring,
  
 ### Governance parameters:
 
-% of Tax pool available to MM = MM pool
-% of MM pool available for specific token = Token schedule (TS)
-Reward payout function
-Staking minimum threshold
+* % of Tax pool available to MM = MM pool
+* % of MM pool available for specific token = Token schedule (TS)
+* Reward payout function
+* Staking minimum threshold
  
 Perhaps Stake can be redeemable only against volume traded. So your stake is trapped until you ‘trade through it’. They need to trade their stake’s worth every month or lose the remaining. Or not every month, but just in general (lifetime).
  
