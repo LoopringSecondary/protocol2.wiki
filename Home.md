@@ -6,4 +6,3 @@ Welcome to the protocol2 wiki!
 - [Daniel's Thought on Fee Model](daniel_thoughts_on_fee_model.md)
 - [[Latest Fee Model Ideas|Latest-fee-model-ideas]]
 - [[Idea: Smart contract holding taxes (and fees)|Idea:-Smart-contract-holding-taxes-(and-fees)]]
-- [How to incentivize Marketing Making](market-making)
