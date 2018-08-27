@@ -7,3 +7,6 @@ Welcome to the protocol2 wiki!
 - [[Latest Fee Model Ideas|Latest-fee-model-ideas]]
 - [[Idea: Smart contract holding taxes (and fees)|Idea:-Smart-contract-holding-taxes-(and-fees)]]
 - [[Safe External Contract Calls|Safe-external-contract-calls]]
+
+Code analysis:
+- [[Mythril Tool Security Analysis|Mythril-tool-security-analysis]]
