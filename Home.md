@@ -9,4 +9,5 @@ Welcome to the protocol2 wiki!
 - [[Safe External Contract Calls|Safe-external-contract-calls]]
 
 Code analysis:
+- [[Code Coverage With solidity-coverage|Code-coverage-with-solidity-coverage]]
 - [[Mythril Tool Security Analysis|Mythril-tool-security-analysis]]
