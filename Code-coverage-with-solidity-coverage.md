@@ -1,5 +1,3 @@
-# Code coverage with solidity-coverage
-
 Website: [solidity-coverage](https://github.com/sc-forks/solidity-coverage)
 
 ## Run
