@@ -57,6 +57,10 @@ assembly {
 }
 ```
 
+## STATICCALL
+
+For functions that do not need to modify any state we could also use [STATICCALL](https://github.com/ethereum/EIPs/pull/214).
+
 ## Small gas optimization
 
 We can save some gas by calculating it manually because the solidity compiler isn't smart enough to do it for us. Use [this tool](https://emn178.github.io/online-tools/keccak_256.html) to calculate the hash and strip off the first 8 characters (4 bytes).
