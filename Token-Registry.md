@@ -1,0 +1,24 @@
+# Token Registry
+
+Tokens can be registered and unregistered by
+- The contract owner
+- a registered contract (agencies)
+- a registered user
+
+#### Contract owner
+- Can authorize contracts and users
+- Can register any token
+- Can unregister any token (even when the token was registered by someone else)
+
+#### Registered user/contract
+- Can register any token
+- Can unregister a token that he registered.
+
+## Behavior after the contract owner deauthorizes a contract/user
+The contract/user could have registered lots of tokens, so we cannot directly remove all tokens registered by that user/contract (we would have to loop over a list of tokens that could be very large, which could mean we hit the max gas limit while removing all tokens). We have a couple of options:
+- **Option 1**: When verifying if a token is registered we check if the address that registered the token is still authorized. Only tokens that were registered by actively authorized addresses are valid. This means that deauthorizing an address immediately invalidates all tokens registered by that address.
+- **Option 2**: After deauthorizing the contract/user the contract owner is also responsible for unregistering its tokens (if he chooses to do so).
+- ...
+
+## Difference between authorized contracts and authorized users
+It seems like both will work the same way, so there is no need to differentiate between the two. A single list of authorized addresses seems to be enough.
