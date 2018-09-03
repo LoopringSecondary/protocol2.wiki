@@ -6,7 +6,7 @@ Tokens can be registered and unregistered by
 - An authorized user
 
 #### Contract owner
-- Can authorize contracts and users
+- Can authorize and deauthorize contracts and users
 - Can register any token
 - Can unregister any token (even when the token was registered by someone else)
 
