@@ -9,10 +9,14 @@ Tokens can be registered and unregistered by
 - Can authorize and deauthorize contracts and users
 - Can register any token
 - Can unregister any token (even when the token was registered by someone else)
+- *Can unregister all tokens registered by a specific contract or user
 
-#### Registered user/contract
+#### Registered contract
+- Can register any new token issued by this contract as long as the symbol is not used.
+
+#### Registered user
 - Can register any token
-- Can unregister a token that he registered.
+- * Can not unregister any token
 
 ## Behavior after the contract owner deauthorizes a contract/user
 The contract/user could have registered lots of tokens, so we cannot directly remove all tokens registered by that user/contract (we would have to loop over a list of tokens that could be very large, which could mean we hit the max gas limit while removing all tokens). We have a couple of options:
