@@ -12,7 +12,7 @@ Tokens can be registered and unregistered by
 - *Can unregister all tokens registered by a specific contract or user
 
 #### Registered contract
-- Can register any new token issued by this contract as long as the symbol is not used.
+- Can register any new token issued by this contract as long as the symbol is not used. The registration of newly mint token is by invoking a public method of our TokenRegistry from the parent contract.
 
 #### Registered user
 - Can register any token
