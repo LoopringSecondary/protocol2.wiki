@@ -2,8 +2,8 @@
 
 Tokens can be registered and unregistered by
 - The contract owner
-- a registered contract (agencies)
-- a registered user
+- an authorized contract
+- an authorized user
 
 #### Contract owner
 - Can authorize contracts and users
