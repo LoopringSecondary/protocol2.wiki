@@ -16,7 +16,7 @@ Tokens can be registered and unregistered by
 
 ## Behavior after the contract owner deauthorizes a contract/user
 The contract/user could have registered lots of tokens, so we cannot directly remove all tokens registered by that user/contract (we would have to loop over a list of tokens that could be very large, which could mean we hit the max gas limit while removing all tokens). We have a couple of options:
-- **Option 1**: When verifying if a token is registered we check if the address that registered the token is still authorized. Only tokens that were registered by actively authorized addresses are valid. This means that deauthorizing an address immediately invalidates all tokens registered by that address.
+- **Option 1**: When verifying if a token is registered we check if the address that registered the token is still authorized. Only tokens that were registered by actively authorized addresses are valid. This means that deauthorizing an address immediately invalidates all tokens registered by that address (but the token data is still stored in the contract and is not completely removed like when the token is unregistered).
 - **Option 2**: After deauthorizing the contract/user the contract owner is also responsible for unregistering its tokens (if he chooses to do so).
 - ...
 
