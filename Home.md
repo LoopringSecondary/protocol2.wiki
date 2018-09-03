@@ -7,6 +7,7 @@ Welcome to the protocol2 wiki!
 - [[Latest Fee Model Ideas|Latest-fee-model-ideas]]
 - [[Idea: Smart contract holding taxes (and fees)|Idea:-Smart-contract-holding-taxes-(and-fees)]]
 - [[Safe External Contract Calls|Safe-external-contract-calls]]
+- [[Token Registry|Token-Registry]]
 
 Code analysis:
 - [[Code Coverage With solidity-coverage|Code-coverage-with-solidity-coverage]]
