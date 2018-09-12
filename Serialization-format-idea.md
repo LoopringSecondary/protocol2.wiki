@@ -18,7 +18,7 @@ For every non-zero byte, we can send 17 zero bytes. It's important to keep this 
 ## Proposal
 
 In its most general form, we split the data in 2 parts:
-- An unstructured blob data
+- An (unstructured) blob of data
 - Structured data with offsets in this blob of data
 
 Let's take the order data as an example:
