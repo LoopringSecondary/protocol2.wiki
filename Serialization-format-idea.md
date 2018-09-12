@@ -1,6 +1,6 @@
 # Serialization format idea
 
-This is how data could be stored in the transaction data. Could be done manually or with a compiler as proposed [here](serialization.md)
+This is how data could be stored in the transaction data. Could be done manually or with a compiler as proposed [here](serialization.md).
 
 ## Requirements
 
@@ -112,7 +112,7 @@ I have done some optimizations that XOR'd values together which could turn some 
 
 By having tables of fixed length for the orders, we do not need to deserialize all data to extract the members we want. We know where the offset of a certain member is and we can easily extract the data from the binary blob. For simple contracts that just need to check a couple of members of the orders this would be very efficient.
 
-### Backwards compatibility
+### Backward compatibility
 
 We store how large the order table is in the transaction data. If new members are added in a new version, the table is larger for newer orders, but old tables still work and they would use the default values for those new members.
 
