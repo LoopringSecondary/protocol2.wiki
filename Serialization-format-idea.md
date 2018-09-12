@@ -99,13 +99,13 @@ This gives us quite a bit of flexibility.
 
 ### Reuse data between orders
 
-There's a very good chance some data between orders could be the same
+There's a very good chance some data is the same in different orders:
 - Wallet
 - FeeToken / TokenS
 - Dual author address and signature
 - ...
 
-By storing offsets we can easily reuse data by storing the same offset.
+By storing offsets we can easily reuse data by storing the same offset in the table for multiple members.
 I have done some optimizations that XOR'd values together which could turn some data in zeros if it was the same, but this method is quite limited because you're limited with the order the data is XOR'd together. Storing an offset is a bit more expensive, but can work in a lot more scenarios.
 
 ###  Random access to order data
