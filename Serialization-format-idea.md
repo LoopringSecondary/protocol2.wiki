@@ -127,11 +127,11 @@ We also need to make sure order hashes are kept the same. I think we should be a
 Instead of storing offsets to a completely structureless binary blob, we could segment the data in a way that is also useful for doing things efficiently in the code.
 
 ### Dedicated lists for tokens and addresses
-If we know how many unique tokens and how many unique addresses there are, we can keep an array in the smart contracts that gives emulates a mapping like feeBalance[token][address]. This mapping can be used to batch all fee payments over all rings efficiently. 
+We could store the tokens and addresses in separate lists in the data blob. In the table we would then store indices in those arrays, instead of offsets to arbitrary locations in the data. The array indices could then act as a sort of key in a map, which allows us to emulate a mapping like feeBalance[token][address]. This mapping could be used to batch all fee payments over all rings efficiently. 
 
 ### Dedicated list for dual authoring
 
-All dual author addresses need to check against the same miner hash. This verification is pretty expensive. If we have a unique list of all dual author addresses (and corresponding signatures) we can efficiently run over this list to verify all orders.
+All dual author addresses need to check against the same miner hash. This verification is pretty expensive. If we have a unique list of all dual author addresses (and corresponding signatures) we can efficiently run over this list to verify all orders, without having to do any comparisons to detect duplicates in the smart contracts.
 
 ### ...
 
