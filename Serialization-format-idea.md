@@ -86,7 +86,7 @@ struct OrderTable {
     uint16    tokenRecipient;
     uint16    walletSplitPercentage;
 
-    // New members are added at the end of the list
+    // New members are added at the end of the list to maintain backward compatibility
 }
 ```
 
