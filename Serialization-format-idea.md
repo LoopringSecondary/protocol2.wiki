@@ -122,12 +122,12 @@ We also need to make sure order hashes are kept the same. I think we should be a
 - The locations of the offsets are at fixed locations so we don't need to find it by searching for the correct member ID or something
 - Zero bytes are cheap. In general, sending an ID for the member would be more expensive than simply sending a couple of zero bytes.
 
-## Some structure to the binary blob could be useful
+## Some structure in the binary blob could be useful
 
 Instead of storing offsets to a completely structureless binary blob, we could segment the data in a way that is also useful for doing things efficiently in the code.
 
 ### Dedicated lists for tokens and addresses
-We could store the tokens and addresses in separate lists in the data blob. In the table we would then store indices in those arrays, instead of offsets to arbitrary locations in the data. The array indices could then act as a sort of key in a map, which allows us to emulate a mapping like feeBalance[token][address]. This mapping could be used to batch all fee payments over all rings efficiently. 
+We could store the tokens and addresses in separate lists in the data blob. In the order tables we would then store the indices in those arrays, instead of offsets to arbitrary locations in the data. The array indices could then act as a sort of key in a map, which allows us to emulate a mapping like feeBalance[token][address]. This mapping could be used to batch all fee payments over all rings efficiently. 
 
 ### Dedicated list for dual authoring
 
