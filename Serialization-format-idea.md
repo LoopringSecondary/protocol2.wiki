@@ -56,7 +56,7 @@ struct Order {
 }
 ```
 
-Instead of serializing everything in-place, we store all UNIQUE data somewhere in the binary blob. The order data is replaced with offset to the location in the binary blob:
+Instead of serializing everything in-place, we store all UNIQUE data somewhere in the binary blob. The order data is replaced with the offset to the location in the binary blob:
 
 ```
 struct OrderTable {
