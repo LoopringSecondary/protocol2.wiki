@@ -12,3 +12,7 @@ Welcome to the protocol2 wiki!
 Code analysis:
 - [[Code Coverage With solidity-coverage|Code-coverage-with-solidity-coverage]]
 - [[Mythril Tool Security Analysis|Mythril-tool-security-analysis]]
+
+Optimizations:
+- [[Call Data and Deserialization Gas Cost|Call-data-and-deserialization-gas-cost]]
+- [[Serialization Format Idea|Serialization-format-idea]]
