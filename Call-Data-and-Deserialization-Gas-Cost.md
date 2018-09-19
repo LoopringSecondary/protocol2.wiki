@@ -1,4 +1,4 @@
-# Call data and deserialization gas cost
+# Call Data and Deserialization Gas Cost
 
 At the moment of writing, the deserialization gas cost test uses about 81,000 gas. Let's examine why the cost is so high.
 
