@@ -39,7 +39,7 @@ This way we can trust the validSince/validUntil value the miner has sent for the
 While we don't need the filled value anymore on-chain, the value could still be valuable for showing trade history. With validSince/validUntil we can make it so that `filled` can only be erased after a certain amount of time has passed.
 
 #### Gas savings work in theory, but maybe not in practice
-Sending the order hash of course costs some gas: 32 * 68 gas = 2176 gas, so the theoretical refund is only ~8000 gas for every order hash and there will be some additional overhead. So the gas savings for a single `filled` revert aren't that great. Of course multiple order hashes can be sent at once.
+Sending the order hash of course costs some gas: 32 * 68 gas = 2176 gas, so the theoretical savings are only ~8000 gas for every order hash and there will be some additional overhead. So the gas savings for a single `filled` revert aren't that great. Of course multiple order hashes can be sent at once.
 
 #### Any miner can try to get the refund so all miners may try to get the refund at the same time, thus wasting gas
 
