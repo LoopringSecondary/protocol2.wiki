@@ -2,11 +2,11 @@
 
 ## Introduction
 
-In Loopring Protocol 2.0 we have introduced a [new fee model](https://medium.com/loopring-protocol/explaining-looprings-new-fee-model-b48b89a58858). One of the many changes is that a part of the fee earned by wallets and miners is reserved to burn LRC (we call this the burn rate). If the fee is paid in LRC this is straighforward, we simply burn the LRC directly. If the fee is paid in a non-LRC token however, we first have to sell the non-LRC token for LRC so the LRC can be burned. Anyone can trigger the function that burns the LRC.
+In Loopring Protocol 2.0 we have introduced a [new fee model](https://medium.com/loopring-protocol/explaining-looprings-new-fee-model-b48b89a58858). One of the many changes is that a part of the fee earned by wallets and miners is reserved to burn LRC (we call this the burn rate). If the fee is paid in LRC this is straighforward, we simply burn the LRC directly. If the fee is paid in a non-LRC token however, we first have to sell the non-LRC token for LRC so the LRC can be burned.
 
 ## Task
 
-Write a contract that sells the non-LRC tokens and burns the resulting LRC. You are free to sell the tokens in any way you like. Of course, we'd like to burn as much LRC as possible with these funds.
+Write a contract that sells the non-LRC tokens and burns the resulting LRC. You are free to sell the tokens in any way you like. Of course, we'd like to burn as much LRC as possible with these funds. Selling the funds should also be completely trustless. Anyone will be able to trigger the function that is used to burn the LRC.
 
 Some ideas:
 - [Kyber](https://kyber.network/)
