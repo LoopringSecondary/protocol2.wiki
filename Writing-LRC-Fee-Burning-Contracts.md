@@ -29,7 +29,9 @@ Make sure you checkout this repositories like this:
   - protocol2-js
 ```
 
-- Compile the loopring smart contracts. See the [readme at the protocol 2 repository](https://github.com/Loopring/protocol2).
+- Compile the loopring smart contracts.
+
+See the [readme at the protocol 2 repository](https://github.com/Loopring/protocol2).
 
 ```
 npm install
