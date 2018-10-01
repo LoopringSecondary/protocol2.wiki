@@ -20,13 +20,20 @@ Some ideas:
 
 - Clone the Loopring Protocol 2.0 repository available [here](https://github.com/Loopring/protocol2).
 
-- Compile the loopring smart contracts. See the [readme at the protocol 2 repository](https://github.com/Loopring/protocol2).
+- Clone the Loopring Protocol 2.0 JavaScript simulator repository available [here](https://github.com/Loopring/protocol2-js).
 
-The [Protocol 2 javascript simulator](https://github.com/Loopring/protocol2-js) is used in some of our tests so make sure this repo is up-to-date and at the correct location:
+Make sure you checkout this repositories like this:
 ```
 + Loopring
   - protocol2
   - protocol2-js
+```
+
+- Compile the loopring smart contracts. See the [readme at the protocol 2 repository](https://github.com/Loopring/protocol2).
+
+```
+npm install
+npm run compile
 ```
 
 - Try to run the BurnManager tests to see if everything is working correctly.
