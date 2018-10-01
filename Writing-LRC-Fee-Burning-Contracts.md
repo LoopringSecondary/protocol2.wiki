@@ -4,17 +4,17 @@
 
 In Loopring Protocol 2.0 we have introduced a [new fee model](https://medium.com/loopring-protocol/explaining-looprings-new-fee-model-b48b89a58858). One of the many changes is that a part of the fee earned by wallets and miners is reserved to burn LRC (we call this the burn rate). If the fee is paid in LRC this is straighforward, we simply burn the LRC directly. If the fee is paid in a non-LRC token however, we first have to sell the non-LRC token for LRC so the LRC can be burned. Anyone can trigger the function that burns the LRC.
 
-## Implementation
-
-As a part of the Loopring smart contracts, we have a dedicated contract holding all fees called [FeeHolder](https://github.com/Loopring/protocol2/blob/master/contracts/impl/FeeHolder.sol). Contracts can be authorized to withdraw the part of the fees that needs to be burned. It's up to these contracts to implement a way to sell the non-LRC tokens in some way for LRC. The [BurnManager](https://github.com/Loopring/protocol2/blob/master/contracts/impl/BurnManager.sol) currently can only burn LRC directly.
-
 ## Task
 
-Write a contract that sells the non-LRC tokens available in the FeeHolder contract and burns the resulting LRC. You are free to sell the tokens in any way you like. Of course, we'd like to burn as much LRC as possible with these funds.
+Write a contract that sells the non-LRC tokens and burns the resulting LRC. You are free to sell the tokens in any way you like. Of course, we'd like to burn as much LRC as possible with these funds.
 
 Some ideas:
 - [Kyber](https://kyber.network/)
 - [Dutchx](https://blog.gnosis.pm/tagged/dutchx)
+
+## Implementation overview
+
+As a part of the Loopring smart contracts, we have a dedicated contract holding all fees called [FeeHolder](https://github.com/Loopring/protocol2/blob/master/contracts/impl/FeeHolder.sol). Contracts can be authorized to withdraw the part of the fees that needs to be burned. It's up to these contracts to implement a way to sell the non-LRC tokens in some way for LRC. The [BurnManager](https://github.com/Loopring/protocol2/blob/master/contracts/impl/BurnManager.sol) currently can only burn LRC directly.
 
 ## Getting started
 
