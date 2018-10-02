@@ -18,13 +18,15 @@ As a part of the Loopring smart contracts, we have a dedicated contract holding 
 
 ## Getting started
 
-- Clone the Loopring Protocol 2.0 repository available [here](https://github.com/Loopring/protocol2).
+- Clone the following repositories in the same folder:
 
-- Clone the Loopring Protocol 2.0 JavaScript simulator repository available [here](https://github.com/Loopring/protocol2-js).
+    - [The Loopring Protocol 2.0 repository](https://github.com/Loopring/protocol2).
 
-Make sure you checkout this repositories like this:
+    - [The Loopring Protocol 2.0 JavaScript simulator repository](https://github.com/Loopring/protocol2-js).
+
+Your folder should look like this:
 ```
-+ Loopring
++ MyFolder
   - protocol2
   - protocol2-js
 ```
@@ -45,4 +47,4 @@ npm run testrpc
 npm run test -- transpiled/test/testBurnManager.js
 ```
 
-- Modify burn() in TaxManager.sol with your idea to sell LRC.
+- Modify burn() in TaxManager.sol
