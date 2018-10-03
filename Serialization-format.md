@@ -15,7 +15,9 @@ Call data cost:
 | single 2-size ring, dual author shared           |    42,276     |     37,680    |
 | single 3-size ring, everything unique            |    59,172     |     61,712    |
 | single 3-size ring, wallet shared                |    59,492     |     58,992    |
+| single 3-size ring, fee token the same (not LRC) |    63,252     |     63,520    |
 | single 3-size ring, dual author shared           |    59,236     |     49,424    |
+| order filled by 3 other orders                   |    76,796     |     73,848    |
 
 There's a bit of extra cost because we have to store the offsets. But as soon as even a single address is shareable the proposed method is as good or even better.
 
@@ -96,6 +98,8 @@ if (version >= 2) {
 }
 ...
 ```
+
+Properties from older versions that aren't used anymore in new versions can set their offset to 0 to cheaply not use the property anymore.
 
 ### Ring Data
 
