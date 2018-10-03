@@ -102,7 +102,7 @@ if (version >= 2) {
 ...
 ```
 
-Properties from older versions that aren't used anymore in new versions can set their offset to 0 to cheaply not use the property anymore.
+Properties from older versions that aren't used anymore in new versions can set their offset to 0 to cheaply not store any data for the property anymore.
 
 ### Ring Data
 
