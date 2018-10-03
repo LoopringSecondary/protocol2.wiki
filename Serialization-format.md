@@ -1,0 +1,119 @@
+# Serialization format
+
+Implementation as proposed in [[Serialization Format Idea|Serialization-format-idea]].
+
+## Comparison with previous method
+
+Call data cost:
+
+| Test case                                        |    Current    |   Proposed    |
+|--------------------------------------------------|---------------|---------------|
+| single 2-size ring, everything unique            |    42,276     |     43,856    |
+| single 2-size ring, wallet shared                |    42,340     |     42,496    |
+| single 2-size ring, fee token the same (not LRC) |    45,060     |     45,216    |
+| single 2-size ring, prices match                 |    42,212     |     42,704    |
+| single 2-size ring, dual author shared           |    42,276     |     37,680    |
+| single 3-size ring, everything unique            |    59,172     |     61,712    |
+| single 3-size ring, wallet shared                |    59,492     |     58,992    |
+| single 3-size ring, dual author shared           |    59,236     |     49,424    |
+
+There's a bit of extra cost because we have to store the offsets. But as soon as even a single address is shareable the proposed method is as good or even better.
+
+The actual deserialization code gas cost will approximatly be the same in both methods. The proposed method will probably be a bit faster because it's completely branchless. We can store the default value at offset 0 so that the property will automatically load the correct value if the offset is 0 (which means the default value).
+
+## Serialization Format Overview:
+
+This is how the data is stored in memory:
+
+```
+Header
+Mining Data
+Order Data
+Ring Data
+Data Blob
+```
+
+
+### Header
+
+```
+uint16 serializationFormatVersion;
+uint16 numOrders;
+uint16 numRings;
+uint16 numSpendables;
+```
+
+The header contains `serializationFormatVersion`. This version tells us how we can expect the data to be stored in memory. This allows us to support multiple formats inside the smart contract as long as we want to support them. Miners can still keep using an old version until they update to the latest version.
+
+### Mining data:
+
+```
+uint16 feeRecipientOffset;
+uint16 minerOffset;
+uint16 minerSignatureOffset;
+```
+
+### Order Data
+
+```
+uint16 orderVersion;
+uint16 ownerOffset;
+uint16 tokenSOffset;
+uint16 amountSOffset;
+uint16 amountBOffset;
+uint16 validSinceOffset;
+uint16 tokenSpendableSId;
+uint16 tokenSpendableFeeId;
+uint16 dualAuthorAddressOffset;
+uint16 brokerOffset;
+uint16 orderInterceptorOffset;
+uint16 walletOffset;
+uint16 validUntilOffset;
+uint16 signatureOffset;
+uint16 dualAuthorSignatureOffset;
+uint16 allOrNone;
+uint16 feeAmountOffset;
+uint16 feePercentage;
+int16 waiveFeePercentage;
+uint16 tokenSFeePercentage;
+uint16 tokenBFeePercentage;
+uint16 tokenRecipientOffset;
+uint16 walletSplitPercentage;
+```
+
+`orderVersion` is used to let the protocol know how the order was signed. This lets us know how the hash will need to generated and which order properties we are allowed to use. Depending on the `serializationFormatVersion` more order properties can be sent by the miner than the order had signed, so the protocol needs to make to ignore these new order properties. This will allow us to support multiple order versions, as long as the protocol still allows that order version to be used.
+
+New properties are added to the bottom. We can easily support multiple formats like this:
+
+```
+Load properties version 0
+if (version >= 1) {
+    Load properties version 1
+}
+if (version >= 2) {
+    Load properties version 2
+}
+...
+```
+
+### Ring Data
+
+For each ring, we always store 9 bytes like this:
+```
+uint8 ringSize;
+uint8 orderIndex0;
+uint8 orderIndex1;
+uint8 orderIndex2;
+uint8 orderIndex3;
+uint8 orderIndex4;
+uint8 orderIndex5;
+uint8 orderIndex6;
+uint8 orderIndex7;
+```
+
+Always storing the full 9 bytes for every ring allows us to randomly access any ring we want without having the deserialize the previous one.
+
+### Data Blob
+
+Blob of data storing the data in any way it wants. However, the data blob needs to start with 32 bytes of zeros. This allows us to store the default value at offset 0.
+
