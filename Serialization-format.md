@@ -19,11 +19,11 @@ Call data cost:
 | single 3-size ring, dual author shared           |    59,236     |     49,424    |
 | order filled by 3 other orders                   |    76,796     |     73,848    |
 
-There's a an extra cost store the offsets so if everything is unique in the orders the call data costs more. But as soon as even a single address is shareable the proposed method is as good.
+There's a an extra cost store the offsets so if everything is unique in the orders the call data costs more. But as soon as even a single address is shareable the proposed method is just as good. If large parts of data can be reused (like the dual author signature) than the proposed method is a lot better.
 
 The actual deserialization gas cost will approximatly be the same in both methods when deserializing all orders (only the proposed method is currently well optimized, but most optimizations can be used in the current method). The proposed method will probably be a bit faster because it's completely branchless. We can store the default value at offset 0 so that the property will load the default value.
 
-The proposed method supports random access. If only a couple of properties need to be extracted from the order it will cost significantly less gas. Currently it costs ~4000 gas to deserialize a single order.
+The proposed method supports random access. If only a couple of properties need to be extracted from the order it will cost significantly less gas. It costs ~4000 gas to deserialize a single order.
 
 ## Serialization Format Overview:
 
@@ -123,5 +123,12 @@ Always storing the full 9 bytes for every ring allows us to randomly access any 
 
 ### Data Blob
 
-Blob of data storing the data in any way it wants. However, the data blob needs to start with 32 bytes of zeros. This allows us to store the default value at offset 0.
+Blob of data storing the data in any order.
+
+## Implementation details
+
+- The data blob starts with 32 bytes of zeros. This allows us to store the default value at offset 0
+- `bytes` is stored in the call data just like it is stored in memory. This allows us to copy the memory pointer from the input data to the order instead of having to copy any data
+- Offsets are stored in a multiple of 4 to make the offsets smallers so there is only 1 non-zero byte for the offset most of the time
+
 
