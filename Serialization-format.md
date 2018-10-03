@@ -89,7 +89,7 @@ uint16 walletSplitPercentage;
 
 `orderVersion` is used to let the protocol know how the order was signed. This lets us know how the hash will need to generated and which order properties we are allowed to use. Depending on the `serializationFormatVersion` more order properties can be sent by the miner than the order had signed, so the protocol needs to ignore those new order properties. This will allow us to support multiple order versions, as long as the protocol still allows for that order version to be used.
 
-New properties are added to the bottom. We can easily support multiple formats like this:
+New properties are added to the bottom. We can easily support multiple versions like this:
 
 ```
 Load properties version 0
