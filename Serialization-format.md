@@ -21,7 +21,7 @@ Call data cost:
 
 There's a an extra cost store the offsets so if everything is unique in the orders the call data costs more. But as soon as even a single address is shareable the proposed method is as good.
 
-The actual deserialization code gas cost will approximatly be the same in both methods. The proposed method will probably be a bit faster because it's completely branchless. We can store the default value at offset 0 so that the property will automatically load the correct value if the offset is 0 (which means the default value).
+The actual deserialization code gas cost will approximatly be the same in both methods. The proposed method will probably be a bit faster because it's completely branchless. We can store the default value at offset 0 so that the property will automatically load the correct value.
 
 The proposed method supports random access. If only a couple of properties need to be extracted from the order it will cost significantly less gas. Currently it costs ~4000 gas to deserialize an order.
 
