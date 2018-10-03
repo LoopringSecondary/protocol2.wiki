@@ -119,7 +119,7 @@ uint8 orderIndex6;
 uint8 orderIndex7;
 ```
 
-Always storing the full 9 bytes for every ring allows us to randomly access any ring we want without having the deserialize the previous one.
+Always storing the full 9 bytes for every ring allows us to randomly access any ring we want without having to deserialize the previous one.
 
 ### Data Blob
 
