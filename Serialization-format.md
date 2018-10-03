@@ -2,7 +2,7 @@
 
 Implementation as proposed in [[Serialization Format Idea|Serialization-format-idea]].
 
-## Comparison with previous method
+## Comparison with current method
 
 Call data cost:
 
@@ -79,6 +79,7 @@ uint16 tokenSFeePercentage;
 uint16 tokenBFeePercentage;
 uint16 tokenRecipientOffset;
 uint16 walletSplitPercentage;
+// Now properties added at the bottom
 ```
 
 `orderVersion` is used to let the protocol know how the order was signed. This lets us know how the hash will need to generated and which order properties we are allowed to use. Depending on the `serializationFormatVersion` more order properties can be sent by the miner than the order had signed, so the protocol needs to make to ignore these new order properties. This will allow us to support multiple order versions, as long as the protocol still allows that order version to be used.
