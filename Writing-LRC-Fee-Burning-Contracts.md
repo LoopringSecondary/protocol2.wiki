@@ -1,4 +1,4 @@
-# Writing LRC Fee Burning Contracts
+# Writing LRC Fee Burning Contracts - ETHSF Prize
 
 ## Introduction
 
