@@ -127,7 +127,7 @@ Blob of data storing the data in any order.
 
 ## Implementation details
 
-- The data blob starts with 32 bytes of zeros. This allows us to store the default value at offset 0
+- The data blob starts with 64 bytes of zeros. This allows us to store the default value at offset 0
 - `bytes` is stored in the call data just like it is stored in memory. This allows us to copy the memory pointer from the input data to the order instead of having to copy any data
 - Offsets are stored in a multiple of 4 to make the offsets smallers so there is only 1 non-zero byte for the offset most of the time
 
