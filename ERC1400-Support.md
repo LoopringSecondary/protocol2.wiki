@@ -8,7 +8,7 @@ The main difference with ERC20 is the introduction of tranches to support partia
 
 ## Tranches
 
-Tranches allow attaching metadata to a certain group of tokens. This allows the token to implement additional logic for these groups. ERC1400 allows us to check the balance for every tranche individually by using `balanceOfTranche`. How (and if) tokens can switch tranches is completely left up to the specific implementation of the token. 
+Tranches allow attaching metadata to a certain group of tokens. This allows the token to implement additional logic for these groups. Tokens are always transferred from a specified tranche. ERC1400 allows us to check the balance for every tranche individually by using `balanceOfTranche`. How (and if) tokens can switch tranches is completely left up to the specific implementation of the token. 
 
 ## Operators
 
@@ -37,11 +37,11 @@ function operatorSendTranche(
     returns (byte reason, bytes32 destTranche)
 ```
 
-Next to the expected parameters, we also have `data` and `operatorData`. `data` can be interpreted by every token differently. For example, it can be used to verify the token transfer using off-chain data or specify a destination tranche. `operatorData` is data the operator can send which gets logged in the token transfer event.
+Next to the expected parameters, we also have `data` and `operatorData`. `data` can be interpreted by every token differently. For example, it can be used to verify the token transfer using off-chain data or it can containt the desired destination tranche. `operatorData` is data the operator can send which gets logged in the transfer event.
 
-The destination tranche is not a function parameter, but a return value. So there is no standard way to switch tranches for tokens. However, tokens can use `data` to implement a feature like this (this is done in our test ERC1400 tokens to test something like this).
+The destination tranche is not a function parameter, but a return value. So there is no standard way to switch tranches for tokens. However, tokens can use `data` to implement a feature like this (this is done in our test ERC1400 tokens to test transferring tokens between tranches).
 
-ERC1400 allows tokens to impose many limitations on token transfers. For this reason, ERC1400 allows us to verify if a token transfer will succeed by calling `canSend`:
+ERC1400 allows tokens to impose many limitations on token transfers, above and beyond simple balance checking. For this reason, ERC1400 allows us to verify if a token transfer will succeed by calling `canSend`:
 
 ```
 function canSend(
@@ -55,7 +55,7 @@ function canSend(
     view
     returns (byte code, bytes32 description, bytes32 destTranche)
 ```
-This not only allows us to check if a token transfer would succeed, it also gives us the destination tranche of the token transfer.
+`canSend` not only allows us to check if a token transfer would succeed, it also gives us the destination tranche if we would transfer the tokens using the given data.
 
 # ERC1400 Tokens in Protocol Overview
 
@@ -88,8 +88,8 @@ We expect the order to define the source tranche when selling an ERC1400 token a
 
 ### Protocol imposed limitations on ERC1400 tokens
 
-We do not allow paying fees in an ERC1400 token. So feeToken cannot be an ERC1400 token and  tokenSFeePercentage/tokenBFeePercentage cannot be non-zero when given for an ERC1400 token.
+Because of the many limitations that can be imposed on token transfers with security tokens we do not allow paying fees in ERC1400 tokens. So feeToken cannot be an ERC1400 token and tokenSFeePercentage/tokenBFeePercentage cannot be non-zero when used for an ERC1400 token.
 
-If there is any margin in an ERC1400 token it does not get paid out to the miner, the order owner selling the ERC1400 token keeps the margin.
+If there is margin in an ERC1400 token it does not get paid out to the miner, the order owner selling the ERC1400 token keeps the margin.
 
 
