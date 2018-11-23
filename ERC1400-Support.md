@@ -1,0 +1,95 @@
+# ERC1400 Support
+
+Support for security tokens was added to the protocol by implementing support for the [ERC1400 Security Token Standard](https://github.com/ethereum/EIPs/issues/1411). This standard builds on top of the [ERC1410 Partially Fungible Token Standard](https://github.com/ethereum/EIPs/issues/1410) and [ERC777](https://github.com/ethereum/eips/issues/777).
+
+# ERC1400 Standard Overview
+
+The main difference with ERC20 is the introduction of tranches to support partially fungible tokens and the extra limitations on token transfers.
+
+## Tranches
+
+Tranches allow attaching metadata to a certain group of tokens. This allows the token to implement additional logic for these groups. ERC1400 allows us to check the balance for every tranche individually by using `balanceOfTranche`. How (and if) tokens can switch tranches is completely left up to the specific implementation of the token. 
+
+## Operators
+
+Operators are allowed to send security tokens on behalf of a token holder. Unlike ERC20, we do not have to specify a specific allowance amount.
+
+Operators can be authorised for:
+- all token holders and tranches (`defaultOperators` inherited from ERC777)
+- all token holders for a specific tranche (`defaultOperatorsByTranche`)
+- all tranches (current and future) for a specific token holder (`isOperatorFor` inherited from ERC777)
+- a specific tranche for a specific token holder (`isOperatorForTranche`)
+
+## Token Transfers
+
+Operators can transfer tokens using `operatorSendTranche`:
+
+```
+function operatorSendTranche(
+    bytes32 tranche,
+    address from,
+    address to,
+    uint256 amount,
+    bytes data,
+    bytes operatorData
+    ) 
+    external
+    returns (byte reason, bytes32 destTranche)
+```
+
+Next to the expected parameters, we also have `data` and `operatorData`. `data` can be interpreted by every token differently. For example, it can be used to verify the token transfer using off-chain data or specify a destination tranche. `operatorData` is data the operator can send which gets logged in the token transfer event.
+
+The destination tranche is not a function parameter, but a return value. So there is no standard way to switch tranches for tokens. However, tokens can use `data` to implement a feature like this (this is done in our test ERC1400 tokens to test something like this).
+
+ERC1400 allows tokens to impose many limitations on token transfers. For this reason, ERC1400 allows us to verify if a token transfer will succeed by calling `canSend`:
+
+```
+function canSend(
+    address from,
+    address to,
+    bytes32 tranche,
+    uint256 amount,
+    bytes data
+    )
+    external
+    view
+    returns (byte code, bytes32 description, bytes32 destTranche)
+```
+This not only allows us to check if a token transfer would succeed, it also gives us the destination tranche of the token transfer.
+
+# ERC1400 Tokens in Protocol Overview
+
+## New Order data
+
+```
+TokenType tokenTypeS;
+TokenType tokenTypeB;
+TokenType tokenTypeFee;
+
+bytes32 trancheS;
+bytes32 trancheB;
+
+bytes transferDataS;
+```
+
+All the data above is signed by the order owner. We cannot trust the miner to send the correct token type because the same token address can implement different token standards which can behave differently.
+
+We expect the order to define the source tranche when selling an ERC1400 token and we also expect the order to define the destination tranche when buying an ERC1400 token. There is no `trancheFee` defined in the order because we assume feeToken will always point to a fully fungible token.
+
+## Protocol behaviour
+
+### Ring settlement
+
+- Check if the TradeDelegate contract is an operator for the order owner and trancheS using `isOperatorForTranche`
+- Check the available balance in the tranche using `balanceOfTranche`
+- Do the ring settlement calculations like usual
+- Check if we can do the necessary token transfer to the buyer with the actual transfer amounts and data using `canSend`. `canSend` also returns the destination tranche which we use to make sure it matches with the expected tranche of the buyer
+- Transfer the tokens in the same TradeDelegate contract as the ERC20 token transfers
+
+### Protocol imposed limitations on ERC1400 tokens
+
+We do not allow paying fees in an ERC1400 token. So feeToken cannot be an ERC1400 token and  tokenSFeePercentage/tokenBFeePercentage cannot be non-zero when given for an ERC1400 token.
+
+If there is any margin in an ERC1400 token it does not get paid out to the miner, the order owner selling the ERC1400 token keeps the margin.
+
+
