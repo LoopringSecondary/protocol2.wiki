@@ -104,4 +104,11 @@ Because of the many limitations that can be imposed on token transfers with secu
 
 If there is margin that needs to be paid in an ERC1400 token it does not get paid out to the miner, the order owner selling the ERC1400 token keeps the margin.
 
+### Caution is needed when calling submitRings using a token address with multiple token types for the same owner
+
+Let's say MyToken implements the ERC20 and ERC1400 token standard. An order owner uses MyToken as an ERC20 token AND as an ERC1400 token. We check the balances and see that the available ERC20 balance is 10 MyToken and the available ERC1400 balance on tranche keccak256("default") is also 10 MyToken. We do an ERC1400 transfer spending 10 MyTokens and then we try to do an ERC20 transfer also spending 10 MyTokens. This last transfer could fail because the tokens transferred using the ERC20 interface could actually use the keccak256("default") tranche tokens internally. The protocol cannot easily know this so cases like this should be avoided to make sure submitRings does not fail.
+
+The protocol itself could disallow this if needed.
+
+
 
