@@ -57,7 +57,17 @@ function canSend(
     view
     returns (byte errorCode, bytes32 description, bytes32 destTranche)
 ```
-`canSend` not only allows us to check if a token transfer would succeed, it also gives us the destination tranche if we would transfer the tokens using the given data. The `description` return value is just a more detailed token specific errorCode than the standarized `errorCode`.
+`canSend` not only allows us to check if a token transfer would succeed, it also gives us the destination tranche if we would transfer the tokens using the given data. Successful `errorCode`s are given below:
+
+```
+0xA0 	Transfer Verified - Unrestricted
+0xA1 	Transfer Verified - On-Chain approval for restricted token
+0xA2 	Transfer Verified - Off-Chain approval for restricted token
+```
+
+If another error code is returned the transfer was blocked by the token contract.
+
+The `description` return value is a more detailed, but token specific, error code than the standardized `errorCode`.
 
 # ERC1400 Tokens in Protocol Overview
 
@@ -76,7 +86,7 @@ bytes transferDataS;
 
 All the data above is signed by the order owner. We cannot trust the miner to send the correct token type because the same token address can implement different token standards which can behave differently.
 
-We expect the order to define the source tranche when selling an ERC1400 token and we expect the order to define the destination tranche when buying an ERC1400 token. There is no `trancheFee` defined in the order because we assume feeToken will always point to a fully fungible token.
+We expect the order to define the source tranche when selling an ERC1400 token and we expect the order to define the destination tranche when buying an ERC1400 token. There is no `trancheFee` defined in the order because we assume (and enforce) feeToken will always point to a fully fungible token.
 
 ## Protocol behavior
 
