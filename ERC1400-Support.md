@@ -8,7 +8,9 @@ The main difference (for Loopring) with ERC20 is the introduction of tranches to
 
 ## Tranches
 
-Tranches allow attaching metadata to a certain group of tokens. This allows the token to implement additional logic for these groups. Tokens are always transferred from a specified tranche. ERC1400 allows us to check the balance for every tranche individually by using `balanceOfTranche`. How (and if) tokens can switch tranches is completely left up to the specific implementation of the token. 
+Tranches allow attaching metadata to a certain group of tokens. This allows the token to implement additional logic for these groups. How (and if) tokens can switch tranches is completely left up to the specific implementation of the token.
+
+Tokens are always transferred from a specified tranche. ERC1400 allows us to check the balance for every tranche individually by using `balanceOfTranche`. 
 
 ## Operators
 
