@@ -92,6 +92,6 @@ We expect the order to define the source tranche when selling an ERC1400 token a
 
 Because of the many limitations that can be imposed on token transfers with security tokens we do not allow paying fees in ERC1400 tokens. So feeToken cannot be an ERC1400 token and tokenSFeePercentage/tokenBFeePercentage cannot be non-zero when used for an ERC1400 token.
 
-If there is margin in an ERC1400 token it does not get paid out to the miner, the order owner selling the ERC1400 token keeps the margin.
+If there is margin that needs to be paid in an ERC1400 token it does not get paid out to the miner, the order owner selling the ERC1400 token keeps the margin.
 
 
