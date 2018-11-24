@@ -43,7 +43,7 @@ Next to the expected parameters, we also have `data` and `operatorData`. `data` 
 
 Note that the destination tranche is not a function parameter, but a return value. There is no standard way to switch tranches for tokens. Tokens can use the `data` parameter to implement a feature like this if desired (this is done in our ERC1400 test tokens to test transferring tokens between tranches).
 
-ERC1400 allows tokens to impose many limitations on token transfers, above and beyond the simple balance checking done in ERC20. For this reason, ERC1400 allows us to verify if a token transfer will succeed by calling `canSend` which takes the same input arguments as `operatorSendTranche` (except for the unneeded `operatorData`):
+ERC1400 allows tokens to impose many limitations on token transfers, above and beyond the simple balance checking done in ERC20. For this reason, ERC1400 allows us to verify if a token transfer will succeed by calling `canSend`, which takes the same input arguments as `operatorSendTranche` (except for the unneeded `operatorData`):
 
 ```
 function canSend(
