@@ -34,14 +34,14 @@ function operatorSendTranche(
     bytes operatorData
     ) 
     external
-    returns (byte reason, bytes32 destTranche)
+    returns (byte errorCode, bytes32 destTranche)
 ```
 
 Next to the expected parameters, we also have `data` and `operatorData`. `data` can be interpreted by every token differently. For example, it can be used to verify the token transfer using off-chain data or it can contain the desired destination tranche. `operatorData` is data the operator can send which gets logged in the transfer event.
 
-The destination tranche is not a function parameter, but a return value. There is no standard way to switch tranches for tokens. However, tokens can use `data` to implement a feature like this (this is done in our test ERC1400 tokens to test transferring tokens between tranches).
+Note that the destination tranche is not a function parameter, but a return value. There is no standard way to switch tranches for tokens. Tokens can use the `data` parameter to implement a feature like this if desired (this is done in our ERC1400 test tokens to test transferring tokens between tranches).
 
-ERC1400 allows tokens to impose many limitations on token transfers, above and beyond simple balance checking. For this reason, ERC1400 allows us to verify if a token transfer will succeed by calling `canSend`:
+ERC1400 allows tokens to impose many limitations on token transfers, above and beyond the simple balance checking done in ERC20. For this reason, ERC1400 allows us to verify if a token transfer will succeed by calling `canSend` which takes the same input arguments as `operatorSendTranche` (except for the unneeded `operatorData`):
 
 ```
 function canSend(
@@ -53,9 +53,9 @@ function canSend(
     )
     external
     view
-    returns (byte code, bytes32 description, bytes32 destTranche)
+    returns (byte errorCode, bytes32 description, bytes32 destTranche)
 ```
-`canSend` not only allows us to check if a token transfer would succeed, it also gives us the destination tranche if we would transfer the tokens using the given data.
+`canSend` not only allows us to check if a token transfer would succeed, it also gives us the destination tranche if we would transfer the tokens using the given data. The `description` return value is just a more detailed token specific errorCode than the standarized `errorCode`.
 
 # ERC1400 Tokens in Protocol Overview
 
