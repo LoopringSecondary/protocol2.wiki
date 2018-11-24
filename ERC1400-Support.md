@@ -76,7 +76,7 @@ bytes transferDataS;
 
 All the data above is signed by the order owner. We cannot trust the miner to send the correct token type because the same token address can implement different token standards which can behave differently.
 
-We expect the order to define the source tranche when selling an ERC1400 token and we also expect the order to define the destination tranche when buying an ERC1400 token. There is no `trancheFee` defined in the order because we assume feeToken will always point to a fully fungible token.
+We expect the order to define the source tranche when selling an ERC1400 token and we expect the order to define the destination tranche when buying an ERC1400 token. There is no `trancheFee` defined in the order because we assume feeToken will always point to a fully fungible token.
 
 ## Protocol behavior
 
