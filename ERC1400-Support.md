@@ -4,7 +4,7 @@ Support for security tokens was added to the protocol by implementing support fo
 
 # ERC1400 Standard Overview
 
-The main difference with ERC20 is the introduction of tranches to support partially fungible tokens and the extra limitations on token transfers.
+The main difference (for Loopring) with ERC20 is the introduction of tranches to support partially fungible tokens and the extra limitations on token transfers.
 
 ## Tranches
 
@@ -37,9 +37,9 @@ function operatorSendTranche(
     returns (byte reason, bytes32 destTranche)
 ```
 
-Next to the expected parameters, we also have `data` and `operatorData`. `data` can be interpreted by every token differently. For example, it can be used to verify the token transfer using off-chain data or it can containt the desired destination tranche. `operatorData` is data the operator can send which gets logged in the transfer event.
+Next to the expected parameters, we also have `data` and `operatorData`. `data` can be interpreted by every token differently. For example, it can be used to verify the token transfer using off-chain data or it can contain the desired destination tranche. `operatorData` is data the operator can send which gets logged in the transfer event.
 
-The destination tranche is not a function parameter, but a return value. So there is no standard way to switch tranches for tokens. However, tokens can use `data` to implement a feature like this (this is done in our test ERC1400 tokens to test transferring tokens between tranches).
+The destination tranche is not a function parameter, but a return value. There is no standard way to switch tranches for tokens. However, tokens can use `data` to implement a feature like this (this is done in our test ERC1400 tokens to test transferring tokens between tranches).
 
 ERC1400 allows tokens to impose many limitations on token transfers, above and beyond simple balance checking. For this reason, ERC1400 allows us to verify if a token transfer will succeed by calling `canSend`:
 
@@ -76,7 +76,7 @@ All the data above is signed by the order owner. We cannot trust the miner to se
 
 We expect the order to define the source tranche when selling an ERC1400 token and we also expect the order to define the destination tranche when buying an ERC1400 token. There is no `trancheFee` defined in the order because we assume feeToken will always point to a fully fungible token.
 
-## Protocol behaviour
+## Protocol behavior
 
 ### Ring settlement
 
