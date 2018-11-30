@@ -227,7 +227,7 @@ The gas cost is simple: a fixed cost of validating the ZK-SNARK no matter the nu
 
 ### Throughput
 
-We are limited off-chain in how complex we can make the ZK-SNARK proof until it gets too complicated to do in a reasonable time on available hardware. It's very possible that this is already the case with a low number of orders.
+We are limited off-chain in how complex we can make the ZK-SNARK proof until it gets too complicated to do in a reasonable time on available hardware. It's very possible that this is already the case with a low number of orders / second.
 
 ### Conclusion
 
