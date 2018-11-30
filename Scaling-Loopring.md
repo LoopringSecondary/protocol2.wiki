@@ -44,6 +44,11 @@ Bad:
 
 Some protocols try to work around the big cost of generating ZK-SNARK proofs for every state update on-chain by using a challenge system. Validators can challenge a state update from the operator. Operators can proof the state change was valid by submitting the ZK-SNARK proof. Note that this challenge system isn't possible when directly doing on-chain state updates like token transfers, because these cannot always be reverted.
 
+Links:
+1. https://media.consensys.net/introduction-to-zksnarks-with-examples-3283b554fc3b
+2. https://medium.com/@VitalikButerin/quadratic-arithmetic-programs-from-zero-to-hero-f6d558cea649
+3. https://blog.ethereum.org/2016/12/05/zksnarks-in-a-nutshell/
+
 ## Storing state using merkle roots
 
 Instead of storing all data on-chain we only store the merkle root of the data. This of course makes it a lot cheaper to store state like fill amounts for every order.
