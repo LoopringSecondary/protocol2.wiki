@@ -79,9 +79,13 @@ Links:
 
 ## Plasma
 
-Best performing 2nd layer scalability technology with some drawbacks:
+Plasma is what can currently be used in side-chains on Ethereum. While it's a very well performing 2nd layer scalability technology, it does have some some drawbacks:
 - Validators are needed that check if the state is correctly updated. Without validators the operator can do incorrect state transitions and funds can be stolen.
-- Long withdrawal times (multiple days)
+- If fraud is detected by the operator, the user has only a limited time to come online and withdraw his funds, otherwise he risks losing funds
+- Long withdrawal times
+
+Links:
+1. https://www.learnplasma.org/en/learn/
 
 # Case studies
 
