@@ -26,6 +26,8 @@ Cost of some data types:
 - An address: 20*68 = 1360 gas
 - Numbers in a uint256: in general, these will contain a lot of zeros. Let's say on average 6 non-zero bytes: 6 * 68 + 26 * 4 = 512 gas
 
+By sending data in the calldata it is available on-chain and is thus guaranteed available publicly. We do not need to log it in events. Using Ethereum for data availability makes things simpler and is quite scalable, especially with [sharded Ethereum](https://ethresear.ch/t/on-chain-scaling-to-potentially-500-tx-sec-through-mass-tx-validation/3477/23) in the future.
+
 ## ZK-SNARK/ZK-STARK
 
 SNARKs allow us to cheaply verify if some logic was correctly calculated in a way that is cheap to verify and is succinct (i.e. the proof size is small). Generating the proof however can be very computationally expensive for non-trivial programs.
