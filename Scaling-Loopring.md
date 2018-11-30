@@ -129,9 +129,11 @@ Fixed cost of 600.000 gas + 40.000 gas / public input. We can limit the number o
 To allow this we still need to do the token transfers on-chain, which is expensive (~20.000 gas for every ERC20 transfer). Because they happen on-chain we also need to send all transfer data in the calldata which is also quite expensive. We also have no guarantees about account balances so before spending a lot of gas on token transfers and ZK-SNARK proof verifications we should check the available balances to see if the transfers will succeed.
 
 Calldata cost per order, assuming 2 ERC20 transfers for every order, a transfer needs (token, from, to, amount):
+
 calldataCost(order) = calldataCost(2 * transferData) = 2 * (3 * 1360 + 512) = 9148 gas
 
 And of course the token transfers itself:
+
 calldataCost(order) = calldataCost(2 * transfer) = 2 * 20.000 = 40.000 gas
 
 This data can probably be compressed significantly.
@@ -139,6 +141,7 @@ This data can probably be compressed significantly.
 #### Trading history data availability
 
 If we want to make the trade history easily available we need to send (orderHash, orderFilledAmount) in the calldata:
+
 calldataCost(order) = 2176 + 512 = 2688 gas
 
 Note that sharing the trade history is not needed if the DEX doesn't share its orders with anyone else and keeps its own merkle tree for trading.
@@ -146,6 +149,7 @@ Note that sharing the trade history is not needed if the DEX doesn't share its o
 #### Fee balances data availability
 
 We need to send the token and up to three possible fee recipients and amounts:
+
 calldataCost(order) = 1360 + 3 * (1360 + 512) = 6976 gas
 
 #### Total
@@ -190,6 +194,7 @@ Let's say we still want to ensure trading history data availability and balance 
 #### Balance data availability
 
 In general, for every order we update buyer and seller balances for a token. We also update the balance of the order owner in fee balance and up to 3 fee recipients. The miner and burnrate address is always the same for every order to we don't need to send it for every order.
+
 calldataCost(order) = (1360 + 2 * (1360 + 512)) + (1360 + 1360 + 4 * (512)) = 9872
 
 #### Total
