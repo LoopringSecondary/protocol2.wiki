@@ -108,7 +108,7 @@ Here's a rough overview of the gas cost per order
 
 8.000.000 / 150.000 = 53 orders / block = **~3.5 orders / second**
 
-## Wallet to wallet trading
+## Wallet to wallet trading with ZK-SNARKS
 
 Here we still do the token transfers on-chain to allow wallet to wallet trading, but all logic is done off-chain. On-chain we only do the validation using ZK-SNARK. Trading history data and fee balances are stored using a merkle tree on-chain.
 
