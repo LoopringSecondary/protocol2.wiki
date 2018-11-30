@@ -69,7 +69,7 @@ Bad:
 - Needs a special hash function that hashes to primes
 - Pretty new and unknown if everything works nicely within the limitations of Ethereum
 
-More research is needed to see if this is actually feasible.
+Some experiments are needed to see if this is actually feasible.
 
 Links:
 1. https://ethresear.ch/t/rsa-accumulators-for-plasma-cash-history-reduction/3739
