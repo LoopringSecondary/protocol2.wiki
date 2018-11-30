@@ -13,7 +13,7 @@ We first introduce some concepts before trying to use 2nd layer technology to sc
 ```
 Ethereum block limit: 8.000.000 gas
 Ethereum block time: 15 seconds
-Ethereum transaction cost: 21.000 gas (fixed transaction cost) + ~15.000 gas for a direct call to and ERC20 transfer
+Ethereum transaction cost: 21.000 gas (fixed transaction cost) + ~15.000 gas for a direct call to an ERC20 transfer
 ```
 
 -> Ethereum throughput: ~15 transactions / second
