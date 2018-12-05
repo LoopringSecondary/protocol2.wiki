@@ -44,6 +44,15 @@ Bad:
 
 Some protocols try to work around the big cost of generating ZK-SNARK proofs for every state update on-chain by using a challenge system. Validators can challenge a state update from the operator. Operators can proof the state change was valid by submitting the ZK-SNARK proof. Note that this challenge system isn't possible when directly doing on-chain state updates like token transfers, because these cannot always be reverted.
 
+### ZK-SNARK vs ZK-STARK
+
+|                      | ZK-SNARK            | ZK-STARK     |
+| -------------------- | ------------------- | ------------
+| Proving time         | Slow                | Fast (~100x slower than solving the problem)
+| Proof size           | Small (~300 bytes)  | Large (~50 KB to 150KB)
+| Trusted setup needed | Yes                 | No
+
+
 Links:
 1. https://media.consensys.net/introduction-to-zksnarks-with-examples-3283b554fc3b
 2. https://medium.com/@VitalikButerin/quadratic-arithmetic-programs-from-zero-to-hero-f6d558cea649
