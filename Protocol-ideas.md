@@ -18,7 +18,7 @@ Next to ERC20 this seems to be the most used token standard today. Could be inte
 
 ## Add support for 0x orders
 
-Allow cross-trading of Loopring and 0x orders.
+Allow cross-trading of Loopring and (open orderbook) 0x orders to increase liquidity.
 
 
 ## Allow ETH as payment for tx.origin
