@@ -11,26 +11,6 @@ Very important. See [[Scaling Loopring|Scaling-Loopring]] for some ideas.
 It would be useful (and people have asked us about this) to be able to trade using Loopring from inside a smart contract. `submitRings` has a very specific encoding which normal users shouldn't have to deal with. Some other modifications to the protocol may be needed as well (order signature doesn't need to be checked when submitted by msg.sender, ...).
 
 
-## Support non-fungible tokens (ERC721)
-
-Next to ERC20 this seems to be the most used token standard today. Could be interesting to add support for this in the protocol.
-
-
-## Add support for 0x orders
-
-Allow cross-trading of Loopring and (open orderbook) 0x orders to increase liquidity.
-
-
-## Privacy features
-
-There are ways to hide some (or maybe even all) information about a trade from the public. Because the balances in ERC20 tokens are public there are some limitations and dangers to actually keep the outcome of a trade private even if the actual trade doesn't leak any information. Nevertheless, this could be an interesting feature.
-
-Links:
-1. https://medium.com/aztec-protocol/confidential-transactions-have-arrived-a-dive-into-the-aztec-protocol-a1794c00c009
-2. https://github.com/barryWhiteHat/miximus
-
-
- 
 ## Allow ETH as payment for tx.origin
 
 We can allow paying in ETH for the tx.origin. So for example, in a P2P scenario someone could buy LRC using ETH without first having to convert to WETH and approving the Loopring contract. So instead of a potential 2-3 transactions only a single transaction is needed. I think it could make some scenario's Loopring can be used in more user friendly.
@@ -49,6 +29,25 @@ Maybe we can implement some on-chain method for this. Some ideas (that may or ma
 ## Subscription service
 
 These would use 'orders' that simply pay out some amount in a token to someone and could be reused every month/week/... until cancelled or a fixed period has expired. With a simple API that can check if the user has paid for this subscription period this could be a simple yet useful addition to the protocol.
+
+
+## Privacy features
+
+There are ways to hide some (or maybe even all) information about a trade from the public. Because the balances in ERC20 tokens are public there are some limitations and dangers to actually keep the outcome of a trade private even if the actual trade doesn't leak any information. Nevertheless, this could be an interesting feature.
+
+Links:
+1. https://medium.com/aztec-protocol/confidential-transactions-have-arrived-a-dive-into-the-aztec-protocol-a1794c00c009
+2. https://github.com/barryWhiteHat/miximus
+
+
+## Support non-fungible tokens (ERC721)
+
+Next to ERC20 this seems to be the most used token standard today. Could be interesting to add support for this in the protocol.
+
+
+## Add support for 0x orders
+
+Allow cross-trading of Loopring and (open orderbook) 0x orders to increase liquidity.
 
 
 ## Governance functionality for LRC token holders
