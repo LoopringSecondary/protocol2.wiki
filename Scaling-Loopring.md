@@ -48,7 +48,7 @@ Some protocols try to work around the big cost of generating ZK-SNARK proofs for
 
 |                      | ZK-SNARK            | ZK-STARK     |
 | -------------------- | ------------------- | ------------
-| Proving time         | Slow                | Fast (~100x slower than solving the problem)
+| Proving time         | Currently slow      | Fast (~100x slower than solving the problem)
 | Proof size           | Small (~300 bytes)  | Large (~50 KB to 150KB)
 | Trusted setup needed | Yes                 | No
 
