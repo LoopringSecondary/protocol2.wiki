@@ -20,10 +20,13 @@ We can allow paying in ETH for the tx.origin. So for example, in a P2P scenario 
 
 Currently front-running is solved using dual-authoring. Order sharing is possible when sharing the dual author key in some way off-chain.
 
-Maybe we can implement some on-chain method for this. Some ideas (that may or may not work):
+Maybe we can implement some on-chain method for this that could potentially ask for an additional fee for using the order. Some ideas (that may or may not work):
 - SNARKs/STARKs can also be used for this. They can hide the order data when settling orders on-chain. Only people with the order data off-chain can settle them. But because of the high cost to verify a SNARK/STARK (600.000 gas) it doesn't make sense when the SNARK/STARK is only used for this. For open orderbooks there is still a problem however. The fill amounts of the settled orders should be publicly available for everyone, so if everyone has the order data they can easily know what order is being settled by inspecting the order hash that is sent to the smart contract to update the on-chain filled amount value.
 - Allow an order to be used without a valid dual author signature in a way that never benefits the miner. For example, if the order needs a valid signature but none is given than the miner fee for the order goes completely to the wallet.
-- If we need a single operator that does all communication with the Loopring contract, all orders need to pass through this operator. Maybe there is a way to enforce the correct order of all the rings that are submitted to this party.
+- If we need a single operator that does all communication with the Loopring contract (could be needed for a 2nd layer scaling solution), all orders need to pass through this operator. There should be a way to enforce the correct order of all the rings that are submitted to this 'Trade Execution Coordinator'.
+
+Links:
+1. https://blog.0xproject.com/front-running-griefing-and-the-perils-of-virtual-settlement-part-2-921b00109e21
 
 
 ## Subscription service
