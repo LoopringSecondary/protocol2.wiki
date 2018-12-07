@@ -57,7 +57,7 @@ Implement the planned protocol governance for some of the protocol parameters.
 
 ## LRC locking for burn rate reduction
 
-As was implemented in Loopring 2.0, but was removed for gas savings and because more testing was needed.
+As was implemented in Loopring 2.0, but was removed for gas savings and because more testing was needed to simulate the behavior.
 
 
 ## Interceptors
