@@ -57,6 +57,7 @@ Links:
 1. https://media.consensys.net/introduction-to-zksnarks-with-examples-3283b554fc3b
 2. https://medium.com/@VitalikButerin/quadratic-arithmetic-programs-from-zero-to-hero-f6d558cea649
 3. https://blog.ethereum.org/2016/12/05/zksnarks-in-a-nutshell/
+4. https://www.youtube.com/watch?v=JecQh9wGFU8
 
 ## Storing state using merkle roots
 
