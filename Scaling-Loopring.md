@@ -51,6 +51,7 @@ Some protocols try to work around the big cost of generating ZK-SNARK proofs for
 | Proving time         | Currently slow      | Fast (~100x slower than solving the problem)
 | Proof size           | Small (~300 bytes)  | Large (~50 KB to 150KB)
 | Trusted setup needed | Yes                 | No
+| Usable today in EVM  | Yes                 | No
 
 
 Links:
