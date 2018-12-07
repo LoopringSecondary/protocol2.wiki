@@ -16,7 +16,7 @@ It would be useful (and people have asked us about this) to be able to trade usi
 We can allow paying in ETH for the tx.origin. So for example, in a P2P scenario someone could buy LRC using ETH without first having to convert to WETH and approving the Loopring contract. So instead of a potential 2-3 transactions only a single transaction is needed. I think it could make some scenario's Loopring can be used in more user friendly.
 
 
-## Order sharing without front-running (for a fee?)
+## Order sharing without front-running risks (for a fee?)
 
 Currently front-running is solved using dual-authoring. Order sharing is possible when sharing the dual author key in some way off-chain.
 
