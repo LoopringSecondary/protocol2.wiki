@@ -6,7 +6,7 @@ List of ideas for the next protocol release.
 Very important. See [[Scaling Loopring|Scaling-Loopring]] for some ideas.
 
 
-## Easy trading from smart contracts
+## Easy Order/Ring creation in smart contracts
 
 It would be useful (and people have asked us about this) to be able to trade using Loopring from inside a smart contract. `submitRings` has a very specific encoding which normal users shouldn't have to deal with. Some other modifications to the protocol may be needed/wanted as well (order signature doesn't need to be checked when submitted by msg.sender, ...).
 
