@@ -21,6 +21,16 @@ Next to ERC20 this seems to be the most used token standard today. Could be inte
 Allow cross-trading of Loopring and (open orderbook) 0x orders to increase liquidity.
 
 
+## Privacy features
+
+There are ways to hide some (or maybe even all) information about a trade from the public. Because the balances in ERC20 tokens are public there are some limitations and dangers to actually keep the outcome of a trade private even if the actual trade doesn't leak any information. Nevertheless, this could be an interesting feature.
+
+Links:
+1. https://medium.com/aztec-protocol/confidential-transactions-have-arrived-a-dive-into-the-aztec-protocol-a1794c00c009
+2. https://github.com/barryWhiteHat/miximus
+
+
+ 
 ## Allow ETH as payment for tx.origin
 
 We can allow paying in ETH for the tx.origin. So for example, in a P2P scenario someone could buy LRC using ETH without first having to convert to WETH and approving the Loopring contract. So instead of a potential 2-3 transactions only a single transaction is needed. I think it could make some scenario's Loopring can be used in more user friendly.
