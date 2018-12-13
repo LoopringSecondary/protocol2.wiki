@@ -44,7 +44,7 @@ This is probably the cleanest way because we can simply inherit from the old con
 
 We could not only update the logic, we can also store additional data without throwing away all data that was already stored in the contract. I think this could be very helpful.
 
-TradeHistory is called twice in `submitRings` (once for getting the trade historty, once for updating the trade history).
+TradeHistory is called twice in `submitRings` (once for getting the trade history, once for updating the trade history).
 
 ## BurnRateTable
 
