@@ -1,4 +1,8 @@
-We can use the [Proxy](https://blog.zeppelinos.org/proxy-patterns/) pattern (_unstructured storage_ seems to be the cleanest pattern) to make it easier to upgrade parts of the protocol. It's easy to use the pattern (almost no changes needed to the current code), gas consumption increase is about **~1400 gas** for every call to the contract through the proxy (I tested this by implementing adding a Proxy for TradeDelegate).
+We can use the [Proxy](https://blog.zeppelinos.org/proxy-patterns/) pattern (_unstructured storage_ seems to be the cleanest pattern) to make it easier to upgrade parts of the protocol. The proxy pattern helps in two ways:
+- The data stored in the contract can be used by the new contract
+- The address of the contract remains the same after updating
+
+It's easy to use the pattern (almost no changes needed to the current code), gas consumption increases by about **~1400 gas for every call to the contract** through the proxy (I tested this by adding a Proxy for TradeDelegate).
 
 ## TradeDelegate
 
