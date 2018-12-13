@@ -8,7 +8,7 @@ It's easy to use the pattern (almost no changes needed to the current code), gas
 
 TradeDelegate doesn't use any storage, but it is used by users for ERC20 allowances (and in the future as an operator that needs to be authorized). So keeping the same contract address when updating the contract is very useful.
 
-TradeDelegate is called twice in `submitRings` (once for trading, once in FeeHolder to check the authorized addresses. FeeHolder could store its own list of authorized addresses to reduce this to once).
+TradeDelegate is called twice in `submitRings` (once for doing the token transfers, once in FeeHolder to check the authorized addresses. FeeHolder could store its own list of authorized addresses to reduce this to once).
 
 Two possible ways we can upgrade the contract:
 
