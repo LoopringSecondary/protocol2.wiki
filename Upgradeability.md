@@ -50,13 +50,13 @@ BurnRateTable is called for every unique feeToken once in `submitRings`.
 
 ## FeeHolder 
 
-This contract stores the fee balances and owns the fee funds. If we would upgrade the contract old funds would still be available in the old contract which is only a minor inconvenience. I would say using a Proxy here is not really needed.
+This contract stores the fee balances and owns the fee funds. If we would upgrade the contract funds of the previous version would only be available in the old contract, which is only a minor inconvenience. I would say using a Proxy here is not needed.
 
 FeeHolder is called once in `submitRings`.
 
 ## OrderRegistry
 
-Stores all registered order hashes. So could store a lot of data, but there's only a small chance the logic and data in the contract would need updating, so using a Proxy shouldn't be needed.
+Stores all registered order hashes. So the contract could store a lot of data, but there's only a small chance the logic and data in the contract would need updating, so using a Proxy shouldn't be needed.
 
 OrderRegistry is called once for every order that does not provide a signature in `submitRings`.
  
