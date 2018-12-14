@@ -48,7 +48,7 @@ TradeHistory is called twice in `submitRings` (once for getting the trade histor
 
 ## BurnRateTable
 
-Stores some data, but currently not a lot so not that difficult if we would have to restore it some way in a new contract. May need updates in the future (like adding user locking of LRC, burn rate percentages may need to be updated, ...) so it could be useful to use the Proxy pattern here as well, though not really needed.
+Stores some data, but currently not a lot so not that difficult if we would have to restore it some way in a new contract. May need updates in the future (like adding user locking of LRC, calling burn on the LRC contract instead of transferring to 0x0, burn rate percentages may need to be updated, ...) so it could be useful to use the Proxy pattern here as well, though not really needed.
 
 BurnRateTable is called for every unique feeToken once in `submitRings`.
 
